@@ -1,0 +1,38 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Database
+sqlalchemy==2.0.25
+asyncpg==0.29.0
+alembic==1.13.1
+
+# Cache & Queue
+redis==5.0.1
+celery==5.3.6
+
+# AI (FREE providers via httpx)
+# - Groq: FREE Llama 3.3 via API
+# - Gemini: FREE tier via API
+# - Pollinations.ai: FREE image generation
+
+# Twitter
+tweepy==4.14.0
+
+# Telegram Bot
+python-telegram-bot==20.7
+
+# HTTP Client (compatible with telegram-bot)
+httpx~=0.25.2
+aiohttp==3.9.1
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+Pillow==10.2.0
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3

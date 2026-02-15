@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAO Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #1e1e35;
+            --border: #2a2a40;
+            --text-primary: #f0f0f5;
+            --text-secondary: #8888a0;
+            --text-muted: #55556a;
+            --accent: #6c5ce7;
+            --accent-hover: #7d6ff0;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --success: #00d4aa;
+            --warning: #ffa502;
+            --danger: #ff4757;
+            --twitter: #1da1f2;
+            --linkedin: #0077b5;
+            --instagram: #e4405f;
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #a855f7);
+            --gradient-2: linear-gradient(135deg, #00d4aa, #00b4d8);
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(108, 92, 231, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0, 212, 170, 0.03) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(18, 18, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header h1 span {
+            font-weight: 400;
+            -webkit-text-fill-color: var(--text-secondary);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-header .icon {
+            font-size: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        textarea,
+        select,
+        input[type="text"] {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 12px 14px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        textarea:focus,
+        select:focus,
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00d4aa, #00b89c);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4757, #ff3344);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== PLATFORM CHIPS ===== */
+        .platform-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+        }
+
+        .chip.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        /* ===== CONTENT OUTPUT ===== */
+        .output-area {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .output-area.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .output-caption {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+        }
+
+        .output-hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .hashtag {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .output-meta {
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ===== HISTORY ===== */
+        .history-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-secondary);
+        }
+
+        .history-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .history-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70%;
+        }
+
+        .status-tag {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-tag.published {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--success);
+        }
+
+        .status-tag.pending {
+            background: rgba(255, 165, 2, 0.15);
+            color: var(--warning);
+        }
+
+        .status-tag.failed {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--danger);
+        }
+
+        .status-tag.approved {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent);
+        }
+
+        .history-item-preview {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== LOADING ===== */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-radius: 8px;
+            z-index: 10;
+        }
+
+        .loading-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 280px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.success {
+            background: #0d3d30;
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .toast.error {
+            background: #3d0d15;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .toast.info {
+            background: #1a1a3d;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+        }
+
+        /* ===== THOUGHT PROCESS ===== */
+        .thought-toggle {
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .thought-toggle:hover {
+            color: var(--accent);
+        }
+
+        .thought-content {
+            margin-top: 8px;
+            padding: 12px;
+            background: rgba(108, 92, 231, 0.05);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .thought-content.show {
+            display: block;
+        }
+
+        /* Quick actions bar */
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== SCHEDULE MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            width: 400px;
+            max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* ===== SCHEDULED POSTS ===== */
+        .scheduled-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: var(--bg-secondary);
+            transition: all 0.2s;
+        }
+
+        .scheduled-item:hover {
+            border-color: var(--accent);
+        }
+
+        .scheduled-info {
+            flex: 1;
+        }
+
+        .scheduled-platform {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .scheduled-preview {
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 400px;
+        }
+
+        .scheduled-time {
+            text-align: right;
+            min-width: 120px;
+        }
+
+        .scheduled-time .time-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .scheduled-time .time-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .scheduled-status {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .scheduled-status.scheduled {
+            background: rgba(255, 165, 2, 0.15);
+            color: var(--warning);
+        }
+
+        .scheduled-status.published {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--success);
+        }
+
+        .scheduled-status.failed {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--danger);
+        }
+
+        .scheduled-status.cancelled {
+            background: rgba(136, 136, 160, 0.15);
+            color: var(--text-muted);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ===== TRENDING TOPICS ===== */
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .trending-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .trending-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .trending-item .topic-emoji {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .trending-item .topic-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .trending-item .topic-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .trending-item .topic-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .topic-badge.very_high {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--success);
+        }
+
+        .topic-badge.high {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent);
+        }
+
+        .topic-badge.medium {
+            background: rgba(255, 165, 2, 0.15);
+            color: var(--warning);
+        }
+
+        .niche-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .niche-input input {
+            flex: 1;
+        }
+
+        /* ===== REWRITE STYLES ===== */
+        .rewrite-styles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .rewrite-style-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 10px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .rewrite-style-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .rewrite-style-btn .style-emoji {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">S</div>
+            <h1>SMAO <span>Dashboard</span></h1>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <div class="status-badge" id="linkedinStatus" style="cursor:pointer;" onclick="connectLinkedIn()">
+                💼 Connect LinkedIn
+            </div>
+            <div class="status-badge" id="apiStatus">
+                <div class="status-dot"></div>
+                Checking...
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Stats Row -->
+        <div class="full-width">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalGenerated">0</div>
+                    <div class="stat-label">Generated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPublished">0</div>
+                    <div class="stat-label">Published</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPending">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="aiProvider">—</div>
+                    <div class="stat-label">AI Provider</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trending Topics Card -->
+        <div class="card full-width">
+            <div class="card-header">
+                <span class="icon">🔥</span>
+                <h2>Trending Topics</h2>
+            </div>
+            <div class="niche-input">
+                <input type="text" id="nicheInput" value="AI and technology"
+                    placeholder="Enter your niche (e.g., Finance, Marketing, SaaS)">
+                <button class="btn btn-sm" onclick="loadTrendingTopics()" style="white-space:nowrap;">🔥 Suggest
+                    Topics</button>
+            </div>
+            <div id="trendingGrid" class="trending-grid">
+                <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">
+                    Click "Suggest Topics" to get AI-powered trending topic ideas
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Content Card -->
+        <div class="card">
+            <div class="card-header">
+                <span class="icon">✨</span>
+                <h2>Generate Content</h2>
+            </div>
+
+            <div class="form-group">
+                <label>Topic / Prompt</label>
+                <textarea id="topicInput"
+                    placeholder="e.g. AI tips for developers, Latest tech trends, Product launch announcement..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Platform</label>
+                    <div class="platform-chips" id="platformChips">
+                        <div class="chip active" data-value="twitter">🐦 Twitter</div>
+                        <div class="chip" data-value="linkedin">💼 LinkedIn</div>
+                        <div class="chip" data-value="instagram">📸 Instagram</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Content Type</label>
+                    <div class="platform-chips" id="typeChips">
+                        <div class="chip active" data-value="text">📝 Text</div>
+                        <div class="chip" data-value="image">🖼️ Image</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tone</label>
+                <select id="toneSelect">
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual & Friendly</option>
+                    <option value="witty">Witty & Humorous</option>
+                    <option value="inspirational">Inspirational</option>
+                    <option value="informative">Informative</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" id="generateBtn" onclick="generateContent()">
+                ✨ Generate Content
+            </button>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="card">
+            <div class="card-header">
+                <span class="icon">👁️</span>
+                <h2>Preview</h2>
+            </div>
+
+            <div class="output-area" id="outputArea">
+                <div class="empty" id="emptyState">
+                    <span>Generated content will appear here</span>
+                </div>
+                <div id="contentOutput" style="display:none;">
+                    <div class="output-caption" id="outputCaption"></div>
+                    <div class="output-hashtags" id="outputHashtags"></div>
+                    <div id="thoughtSection" style="display:none;">
+                        <div class="thought-toggle" onclick="toggleThought()">
+                            💭 <span id="thoughtToggleText">Show AI reasoning</span>
+                        </div>
+                        <div class="thought-content" id="thoughtContent"></div>
+                    </div>
+                    <div class="output-meta">
+                        <span id="outputMeta"></span>
+                        <span id="outputCharCount"></span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-success btn-sm" onclick="publishContent()">🚀 Publish Now</button>
+                        <button class="btn btn-sm" onclick="openScheduleModal()"
+                            style="background:linear-gradient(135deg, #ffa502, #ff6348);color:white;">⏰
+                            Schedule</button>
+                        <button class="btn btn-sm" onclick="openRewriteModal()"
+                            style="background:linear-gradient(135deg, #6c5ce7, #a855f7);color:white;">✏️
+                            Rewrite</button>
+                        <button class="btn btn-outline btn-sm" onclick="approveContent()">✅ Approve</button>
+                        <button class="btn btn-outline btn-sm" onclick="copyContent()">📋 Copy</button>
+                        <button class="btn btn-outline btn-sm" onclick="regenerate()">🔄 Regenerate</button>
+                    </div>
+                </div>
+                <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+                    <div class="spinner"></div>
+                    <div class="loading-text" id="loadingText">Generating with AI...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Card -->
+        <div class="card full-width">
+            <div class="card-header">
+                <span class="icon">📋</span>
+                <h2>Content History</h2>
+            </div>
+            <div id="historyList">
+                <div style="text-align: center; color: var(--text-muted); padding: 20px; font-size: 13px;">
+                    No content generated yet. Start creating!
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduled Posts Card -->
+        <div class="card full-width" id="scheduledCard" style="display:none;">
+            <div class="card-header">
+                <span class="icon">⏰</span>
+                <h2>Scheduled Posts</h2>
+            </div>
+            <div id="scheduledList">
+                <div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">
+                    No scheduled posts
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rewrite Modal -->
+    <div class="modal-overlay" id="rewriteModal" style="display:none;"
+        onclick="if(event.target===this)closeRewriteModal()">
+        <div class="modal" style="width:500px;">
+            <h3>✏️ Rewrite in Different Style</h3>
+            <p style="color:var(--text-secondary);font-size:13px;margin-bottom:14px;">Pick a style to transform your
+                post while keeping the same message:</p>
+            <div class="rewrite-styles" id="rewriteStyles">
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('storytelling')">
+                    <span class="style-emoji">📖</span> Storytelling
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('listicle')">
+                    <span class="style-emoji">📋</span> Listicle
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('provocative')">
+                    <span class="style-emoji">🔥</span> Provocative
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('educational')">
+                    <span class="style-emoji">🎓</span> Educational
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('inspirational')">
+                    <span class="style-emoji">✨</span> Inspirational
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('data_driven')">
+                    <span class="style-emoji">📊</span> Data-Driven
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('conversational')">
+                    <span class="style-emoji">💬</span> Conversational
+                </button>
+                <button class="rewrite-style-btn" onclick="rewriteInStyle('viral')">
+                    <span class="style-emoji">🚀</span> Viral
+                </button>
+            </div>
+            <div class="modal-actions" style="margin-top:16px;">
+                <button class="btn btn-outline btn-sm" onclick="closeRewriteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div class="modal-overlay" id="scheduleModal" style="display:none;"
+        onclick="if(event.target===this)closeScheduleModal()">
+        <div class="modal">
+            <h3>⏰ Schedule Post</h3>
+            <div class="form-group">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="scheduleDateTime" style="width:100%;">
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+                <label>Quick Options</label>
+                <div class="platform-chips" style="margin-top:6px;">
+                    <div class="chip" onclick="setQuickSchedule(30)">30 min</div>
+                    <div class="chip" onclick="setQuickSchedule(60)">1 hour</div>
+                    <div class="chip" onclick="setQuickSchedule(180)">3 hours</div>
+                    <div class="chip" onclick="setQuickSchedule(1440)">Tomorrow</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline btn-sm" onclick="closeScheduleModal()">Cancel</button>
+                <button class="btn btn-sm" onclick="scheduleContent()"
+                    style="background:linear-gradient(135deg, #ffa502, #ff6348);color:white;">⏰ Schedule Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let currentContentId = null;
+        let selectedPlatform = 'twitter';
+        let selectedType = 'text';
+        let contentHistory = [];
+
+        // ===== Chip Selection =====
+        document.querySelectorAll('#platformChips .chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#platformChips .chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                selectedPlatform = chip.dataset.value;
+            });
+        });
+
+        document.querySelectorAll('#typeChips .chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                selectedType = chip.dataset.value;
+            });
+        });
+
+        // ===== Health Check =====
+        async function checkHealth() {
+            try {
+                const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(3000) });
+                if (res.ok) {
+                    const badge = document.getElementById('apiStatus');
+                    badge.innerHTML = '<div class="status-dot"></div> API Online';
+                    badge.style.color = 'var(--success)';
+                    document.getElementById('aiProvider').textContent = 'Groq';
+                }
+            } catch {
+                const badge = document.getElementById('apiStatus');
+                badge.innerHTML = '<div class="status-dot" style="background:var(--danger)"></div> API Offline';
+                badge.style.color = 'var(--danger)';
+                badge.style.borderColor = 'rgba(255,71,87,0.2)';
+                badge.style.background = 'rgba(255,71,87,0.1)';
+            }
+        }
+
+        // ===== Generate Content =====
+        async function generateContent() {
+            const topic = document.getElementById('topicInput').value.trim();
+            if (!topic) {
+                showToast('Please enter a topic', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Generating...';
+            showLoading('Generating with AI...');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/content/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        topic,
+                        platform: selectedPlatform,
+                        content_type: selectedType,
+                        tone: document.getElementById('toneSelect').value,
+                    }),
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({ detail: 'Generation failed' }));
+                    throw new Error(err.detail || 'Failed to generate');
+                }
+
+                const data = await res.json();
+                currentContentId = data.content_id;
+                displayContent(data);
+                addToHistory(data);
+                updateStats();
+                showToast('Content generated!', 'success');
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '✨ Generate Content';
+                hideLoading();
+            }
+        }
+
+        // ===== Display Content =====
+        function displayContent(data) {
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('contentOutput').style.display = 'block';
+
+            document.getElementById('outputCaption').textContent = data.caption;
+
+            const hashtagsEl = document.getElementById('outputHashtags');
+            hashtagsEl.innerHTML = data.hashtags.map(h =>
+                `<span class="hashtag">${h}</span>`
+            ).join('');
+
+            const charCount = (data.caption + ' ' + data.hashtags.join(' ')).length;
+            document.getElementById('outputCharCount').textContent = `${charCount} chars`;
+            document.getElementById('outputMeta').textContent =
+                `${data.platform.toUpperCase()} • ${data.content_type} • ${data.status}`;
+
+            if (data.thought_process) {
+                document.getElementById('thoughtSection').style.display = 'block';
+                document.getElementById('thoughtContent').textContent = data.thought_process;
+            } else {
+                document.getElementById('thoughtSection').style.display = 'none';
+            }
+        }
+
+        // ===== Publish =====
+        async function publishContent() {
+            if (!currentContentId) {
+                showToast('No content to publish', 'error');
+                return;
+            }
+
+            // Check if LinkedIn is selected but not connected
+            if (selectedPlatform === 'linkedin') {
+                try {
+                    const statusRes = await fetch(`${API_BASE}/auth/linkedin/status`);
+                    const statusData = await statusRes.json();
+                    if (!statusData.connected) {
+                        showToast('LinkedIn not connected. Click "Connect LinkedIn" in the header first!', 'error');
+                        return;
+                    }
+                } catch (e) { }
+            }
+
+            showLoading(`Publishing to ${selectedPlatform}...`);
+
+            try {
+                // Auto-approve first
+                await fetch(`${API_BASE}/api/v1/content/${currentContentId}/approve`, {
+                    method: 'POST',
+                });
+
+                // Then publish
+                const res = await fetch(`${API_BASE}/api/v1/publish/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content_id: currentContentId,
+                        platforms: [selectedPlatform],
+                    }),
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'published' && data.post_url && !data.post_url.includes('demo')) {
+                    showToast(`Published to ${selectedPlatform}! View: ${data.post_url}`, 'success');
+                    updateHistoryStatus(currentContentId, 'published');
+                } else if (data.error) {
+                    showToast(`Publish failed: ${data.error}`, 'error');
+                    updateHistoryStatus(currentContentId, 'failed');
+                } else {
+                    showToast('Published (demo mode)', 'info');
+                    updateHistoryStatus(currentContentId, 'published');
+                }
+
+                updateStats();
+
+            } catch (err) {
+                showToast(`Publish error: ${err.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // ===== Approve =====
+        async function approveContent() {
+            if (!currentContentId) return;
+            try {
+                await fetch(`${API_BASE}/api/v1/content/${currentContentId}/approve`, {
+                    method: 'POST',
+                });
+                showToast('Content approved!', 'success');
+                updateHistoryStatus(currentContentId, 'approved');
+            } catch (err) {
+                showToast('Approve failed', 'error');
+            }
+        }
+
+        // ===== Copy =====
+        function copyContent() {
+            const caption = document.getElementById('outputCaption').textContent;
+            const hashtags = Array.from(document.querySelectorAll('.hashtag')).map(h => h.textContent).join(' ');
+            navigator.clipboard.writeText(caption + '\n\n' + hashtags);
+            showToast('Copied to clipboard!', 'success');
+        }
+
+        // ===== Regenerate =====
+        function regenerate() {
+            generateContent();
+        }
+
+        // ===== Thought Toggle =====
+        function toggleThought() {
+            const el = document.getElementById('thoughtContent');
+            const text = document.getElementById('thoughtToggleText');
+            el.classList.toggle('show');
+            text.textContent = el.classList.contains('show') ? 'Hide AI reasoning' : 'Show AI reasoning';
+        }
+
+        // ===== History =====
+        function addToHistory(data) {
+            contentHistory.unshift(data);
+            renderHistory();
+        }
+
+        function updateHistoryStatus(id, status) {
+            const item = contentHistory.find(h => h.content_id === id);
+            if (item) item.status = status;
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            if (contentHistory.length === 0) {
+                list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">No content yet</div>';
+                return;
+            }
+
+            list.innerHTML = contentHistory.map(item => `
+                <div class="history-item" onclick="loadHistoryItem('${item.content_id}')">
+                    <div class="history-item-header">
+                        <span class="history-item-title">${item.caption.substring(0, 60)}...</span>
+                        <span class="status-tag ${getStatusClass(item.status)}">${item.status}</span>
+                    </div>
+                    <div class="history-item-preview">
+                        ${item.platform} • ${item.content_type} • ${item.hashtags.slice(0, 3).join(' ')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusClass(status) {
+            if (status.includes('published')) return 'published';
+            if (status.includes('approved')) return 'approved';
+            if (status.includes('failed')) return 'failed';
+            return 'pending';
+        }
+
+        function loadHistoryItem(id) {
+            const item = contentHistory.find(h => h.content_id === id);
+            if (item) {
+                currentContentId = item.content_id;
+                displayContent(item);
+            }
+        }
+
+        // ===== Stats =====
+        function updateStats() {
+            document.getElementById('totalGenerated').textContent = contentHistory.length;
+            document.getElementById('totalPublished').textContent =
+                contentHistory.filter(h => h.status === 'published').length;
+            document.getElementById('totalPending').textContent =
+                contentHistory.filter(h => h.status.includes('pending')).length;
+        }
+
+        // ===== Loading =====
+        function showLoading(text) {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            document.getElementById('loadingText').textContent = text;
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        // ===== Toast =====
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `${icons[type]} ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // ===== Schedule =====
+        function openScheduleModal() {
+            if (!currentContentId) {
+                showToast('No content to schedule', 'error');
+                return;
+            }
+            // Set default to 1 hour from now
+            const now = new Date();
+            now.setHours(now.getHours() + 1);
+            const formatted = now.toISOString().slice(0, 16);
+            document.getElementById('scheduleDateTime').value = formatted;
+            document.getElementById('scheduleDateTime').min = new Date().toISOString().slice(0, 16);
+            document.getElementById('scheduleModal').style.display = 'flex';
+        }
+
+        function closeScheduleModal() {
+            document.getElementById('scheduleModal').style.display = 'none';
+        }
+
+        function setQuickSchedule(minutes) {
+            const d = new Date();
+            d.setMinutes(d.getMinutes() + minutes);
+            document.getElementById('scheduleDateTime').value = d.toISOString().slice(0, 16);
+            // Highlight selected chip
+            document.querySelectorAll('#scheduleModal .chip').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        async function scheduleContent() {
+            const scheduleTime = document.getElementById('scheduleDateTime').value;
+            if (!scheduleTime) {
+                showToast('Please select a date and time', 'error');
+                return;
+            }
+
+            const scheduleDt = new Date(scheduleTime);
+            if (scheduleDt <= new Date()) {
+                showToast('Schedule time must be in the future', 'error');
+                return;
+            }
+
+            closeScheduleModal();
+            showLoading('Scheduling post...');
+
+            try {
+                // Auto-approve first
+                await fetch(`${API_BASE}/api/v1/content/${currentContentId}/approve`, {
+                    method: 'POST',
+                });
+
+                // Schedule
+                const res = await fetch(`${API_BASE}/api/v1/publish/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content_id: currentContentId,
+                        platforms: [selectedPlatform],
+                        schedule_time: scheduleDt.toISOString(),
+                    }),
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'scheduled') {
+                    const timeStr = scheduleDt.toLocaleString();
+                    showToast(`⏰ Scheduled for ${timeStr}`, 'success');
+                    updateHistoryStatus(currentContentId, 'scheduled');
+                    loadScheduledPosts();
+                } else if (data.error) {
+                    showToast(`Schedule failed: ${data.error}`, 'error');
+                }
+
+            } catch (err) {
+                showToast(`Schedule error: ${err.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function loadScheduledPosts() {
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/publish/scheduled`);
+                const data = await res.json();
+                const list = data.scheduled || [];
+                const card = document.getElementById('scheduledCard');
+                const container = document.getElementById('scheduledList');
+
+                if (list.length === 0) {
+                    card.style.display = 'none';
+                    return;
+                }
+
+                card.style.display = 'block';
+                container.innerHTML = list.map(item => {
+                    const schedTime = new Date(item.schedule_time);
+                    const now = new Date();
+                    const diffMs = schedTime - now;
+                    let timeDisplay = '';
+                    if (item.status === 'scheduled' && diffMs > 0) {
+                        const mins = Math.floor(diffMs / 60000);
+                        if (mins < 60) timeDisplay = `${mins}m`;
+                        else if (mins < 1440) timeDisplay = `${Math.floor(mins / 60)}h ${mins % 60}m`;
+                        else timeDisplay = `${Math.floor(mins / 1440)}d`;
+                    }
+                    const platformIcons = { twitter: '🐦', linkedin: '💼', instagram: '📸' };
+                    const cancelBtn = item.status === 'scheduled'
+                        ? `<button class="btn-cancel" onclick="cancelScheduled('${item.id}')">✕ Cancel</button>`
+                        : '';
+
+                    return `
+                        <div class="scheduled-item">
+                            <div class="scheduled-info">
+                                <div class="scheduled-platform">${platformIcons[item.platform] || '📱'} ${item.platform}</div>
+                                <div class="scheduled-preview">${schedTime.toLocaleString()}</div>
+                            </div>
+                            <div class="scheduled-time">
+                                <span class="scheduled-status ${item.status}">${item.status}</span>
+                                ${item.status === 'scheduled' ? `<div class="time-value" style="margin-top:4px;color:var(--warning);font-size:13px;font-weight:600;">in ${timeDisplay}</div>` : ''}
+                                ${item.post_url ? `<a href="${item.post_url}" target="_blank" style="font-size:11px;color:var(--accent);">View ↗</a>` : ''}
+                                ${item.error ? `<div style="font-size:11px;color:var(--danger);">${item.error.substring(0, 40)}</div>` : ''}
+                            </div>
+                            ${cancelBtn}
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (e) { }
+        }
+
+        async function cancelScheduled(scheduleId) {
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/publish/scheduled/${scheduleId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    showToast('Scheduled post cancelled', 'info');
+                    loadScheduledPosts();
+                } else {
+                    showToast('Failed to cancel', 'error');
+                }
+            } catch (e) {
+                showToast('Cancel error', 'error');
+            }
+        }
+
+        // ===== LinkedIn =====
+        async function checkLinkedInStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/linkedin/status`, { signal: AbortSignal.timeout(3000) });
+                const data = await res.json();
+                const badge = document.getElementById('linkedinStatus');
+                if (data.connected) {
+                    badge.innerHTML = '💼 LinkedIn Connected';
+                    badge.style.color = 'var(--success)';
+                    badge.style.borderColor = 'rgba(0,212,170,0.2)';
+                    badge.style.background = 'rgba(0,212,170,0.1)';
+                    badge.onclick = null;
+                    badge.style.cursor = 'default';
+                }
+            } catch { }
+        }
+
+        function connectLinkedIn() {
+            window.location.href = `${API_BASE}/auth/linkedin/connect`;
+        }
+
+        // ===== Init =====
+        checkHealth();
+        checkLinkedInStatus();
+        loadScheduledPosts();
+        setInterval(checkHealth, 30000);
+        setInterval(checkLinkedInStatus, 30000);
+        setInterval(loadScheduledPosts, 30000);
+
+        // Enter key to generate
+        document.getElementById('topicInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateContent();
+            }
+        });
+
+        // ===== TRENDING TOPICS =====
+        async function loadTrendingTopics() {
+            const niche = document.getElementById('nicheInput').value || 'AI and technology';
+            const grid = document.getElementById('trendingGrid');
+            const platform = selectedPlatform || 'linkedin';
+
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-muted);font-size:13px;"><div class="spinner" style="margin:0 auto 10px;"></div>Analyzing trends for ' + niche + '...</div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/content/meta/trending-topics?platform=${platform}&niche=${encodeURIComponent(niche)}`);
+                const data = await res.json();
+                const topics = data.topics || [];
+
+                if (topics.length === 0) {
+                    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;">No topics found. Try a different niche.</div>';
+                    return;
+                }
+
+                grid.innerHTML = topics.map(t => `
+                    <div class="trending-item" onclick="selectTopic('${t.title.replace(/'/g, "\\'")}')">
+                        <span class="topic-badge ${t.engagement_potential || 'high'}">${t.engagement_potential || 'high'}</span>
+                        <div class="topic-emoji">${t.emoji || '🔥'}</div>
+                        <div class="topic-title">${t.title}</div>
+                        <div class="topic-desc">${t.description || ''}</div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--danger);padding:20px;">Failed to load topics: ' + err.message + '</div>';
+            }
+        }
+
+        function selectTopic(title) {
+            document.getElementById('topicInput').value = title;
+            document.getElementById('topicInput').focus();
+            showToast('📝 Topic selected! Click "Generate Content" to create a post.', 'success');
+            // Smooth scroll to generate section
+            document.getElementById('topicInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ===== REWRITE =====
+        function openRewriteModal() {
+            if (!currentContentId) {
+                showToast('Generate content first', 'error');
+                return;
+            }
+            document.getElementById('rewriteModal').style.display = 'flex';
+        }
+
+        function closeRewriteModal() {
+            document.getElementById('rewriteModal').style.display = 'none';
+        }
+
+        async function rewriteInStyle(style) {
+            if (!currentContentId) return;
+
+            closeRewriteModal();
+            showLoading(`Rewriting in ${style} style...`);
+
+            try {
+                const res = await fetch(`${API_BASE}/api/v1/content/${currentContentId}/rewrite?style=${style}`, {
+                    method: 'POST',
+                });
+                const data = await res.json();
+
+                if (data.content_id) {
+                    currentContentId = data.content_id;
+                    document.getElementById('outputCaption').innerText = data.caption;
+                    document.getElementById('outputHashtags').innerText = (data.hashtags || []).join(' ');
+                    document.getElementById('outputCharCount').innerText = `${data.caption.length} chars`;
+
+                    if (data.thought_process) {
+                        document.getElementById('thoughtContent').innerText = data.thought_process;
+                        document.getElementById('thoughtSection').style.display = 'block';
+                    }
+
+                    showToast(`✏️ Rewritten in ${style.replace('_', ' ')} style!`, 'success');
+                    addToHistory(data);
+                } else {
+                    showToast(`Rewrite failed: ${data.detail || 'Unknown error'}`, 'error');
+                }
+            } catch (err) {
+                showToast(`Rewrite error: ${err.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+    </script>
+</body>
+
+</html>

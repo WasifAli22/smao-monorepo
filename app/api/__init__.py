@@ -1,0 +1,1 @@
+"""SMAO API Routes Package"""

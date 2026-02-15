@@ -1,0 +1,1 @@
+"""SMAO Platform Adapters Package"""
